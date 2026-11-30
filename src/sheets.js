@@ -9,6 +9,7 @@ const S = {
   who: { label: 'OMS (2020). Healthy diet, fact sheet n° 394.', url: 'https://www.who.int/news-room/fact-sheets/detail/healthy-diet' },
   efsaFat: { label: 'EFSA NDA Panel (2010). Scientific opinion on dietary reference values for fats. EFSA J 8(3):1461.', url: doi('10.2903/j.efsa.2010.1461') },
   efsaCarb: { label: 'EFSA NDA Panel (2010). Dietary reference values for carbohydrates and dietary fibre. EFSA J 8(3):1462.', url: doi('10.2903/j.efsa.2010.1462') },
+  iom: { label: 'Institute of Medicine (2005). Dietary Reference Intakes for Energy, Carbohydrate, Fiber, Fat, Fatty Acids, Cholesterol, Protein, and Amino Acids. National Academies Press.', url: doi('10.17226/10490') },
   reynolds: { label: 'Reynolds A. et al. (2019). Carbohydrate quality and human health: systematic reviews and meta-analyses. The Lancet 393:434-445.', url: doi('10.1016/S0140-6736(18)31809-9') },
   hooper: { label: 'Hooper L. et al. (2020). Reduction in saturated fat intake for cardiovascular disease. Cochrane Database Syst Rev.', url: doi('10.1002/14651858.CD011737.pub3') },
   atkinson: { label: "Atkinson F. et al. (2021). International tables of glycemic index and glycemic load values 2021. Am J Clin Nutr 114:1625-1632.", url: doi('10.1093/ajcn/nqab233') },
@@ -123,7 +124,8 @@ export const SHEETS = [
     title: 'Fibres alimentaires',
     summary: 'Solubles ou insolubles, fermentation par le microbiote et effets mesurés sur la santé.',
     facts: [
-      ['Apport conseillé (Anses)', '30 g/jour'],
+      ['Apport conseillé (Anses)', '30 g/jour au minimum'],
+      ['Selon les calories (IOM)', '14 g pour 1 000 kcal'],
       ['Apport moyen en France', 'environ 20 g/jour'],
       ['Bêta-glucanes d\'avoine', '3 g/jour baissent le LDL'],
       ['Énergie', '2 kcal/g'],
@@ -146,8 +148,11 @@ export const SHEETS = [
       { h: 'Effets démontrés', body: [
         "Selon Reynolds (2019), passer de moins de 15 g à 25-29 g de fibres par jour s'accompagne de 15 à 30 % de baisse de la mortalité toutes causes, des maladies coronariennes, du diabète de type 2 et du cancer colorectal. L'EFSA a validé l'allégation selon laquelle 3 g par jour de bêta-glucanes d'avoine ou d'orge réduisent le cholestérol LDL.",
       ] },
+      { h: 'Ta cible dans Safran', body: [
+        "Les 30 g de l'Anses visent un adulte autour de 2 000 à 2 200 kcal. Quand on mange plus, les fibres doivent suivre : l'Institute of Medicine américain retient 14 g pour 1 000 kcal. Safran calcule donc ta cible à partir de ton objectif calorique, soit 42 g pour 3 000 kcal, sans descendre sous 30 g. Sans objectif enregistré, il compte 3 000 kcal.",
+      ] },
     ],
-    sources: [S.anses, S.reynolds, S.efsaCarb],
+    sources: [S.anses, S.iom, S.reynolds, S.efsaCarb],
   },
   {
     id: 'lipides',

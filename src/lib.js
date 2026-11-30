@@ -59,7 +59,8 @@ export function totals(entries) {
   return { ...t, fiberMissing }
 }
 
-export const FIBER_GOAL = 30 // g/day; EFSA adequate intake is 25 g, 30 g is the usual target (see #/learn/fibres)
+// Fibre target in g/day: 14 g per 1000 kcal of the calorie goal (IOM), never under the Anses 30 g (see #/learn/fibres).
+export const fiberGoal = (kcal = 3000) => Math.max(30, Math.round(kcal * 14 / 1000))
 
 // Mean fibre per day over the days that have at least one entry (an unlogged day is not a 0 g day).
 export function fiberAverage(entries) {

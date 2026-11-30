@@ -334,7 +334,7 @@ const ROWS = [
   ['{n} aliment sans fibres connues, non compté.', '{n} Lebensmittel ohne bekannte Ballaststoffe, nicht mitgezählt.', '{n} food with unknown fibre, not counted.'],
   ['{n} aliments sans fibres connues, non comptés.', '{n} Lebensmittel ohne bekannte Ballaststoffe, nicht mitgezählt.', '{n} foods with unknown fibre, not counted.'],
   ['Moyenne des 7 jours précédents : {g} g/jour.', 'Schnitt der letzten 7 Tage: {g} g/Tag.', 'Average over the previous 7 days: {g} g/day.'],
-  ['Pourquoi 30 g de fibres ?', 'Warum 30 g Ballaststoffe?', 'Why 30 g of fibre?'],
+  ['Pourquoi {g} g de fibres ?', 'Warum {g} g Ballaststoffe?', 'Why {g} g of fibre?'],
   ['Fibres : {g} g / portion', 'Ballaststoffe: {g} g / Portion', 'Fibre: {g} g / serving'],
   ['{n} ingrédient sans fibres connues', '{n} Zutat ohne bekannte Ballaststoffe', '{n} ingredient with unknown fibre'],
   ['{n} ingrédients sans fibres connues', '{n} Zutaten ohne bekannte Ballaststoffe', '{n} ingredients with unknown fibre'],

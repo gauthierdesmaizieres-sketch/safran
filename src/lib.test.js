@@ -28,7 +28,14 @@ test('totals counts known fibre and the entries without it', () => {
   assert.equal(t.fiberMissing, 1)
 })
 
-import { fiberAverage } from './lib.js'
+import { fiberAverage, fiberGoal } from './lib.js'
+
+test('fiberGoal is 14 g per 1000 kcal, 3000 kcal by default, 30 g floor', () => {
+  assert.equal(fiberGoal(3000), 42)
+  assert.equal(fiberGoal(), 42)
+  assert.equal(fiberGoal(3300), 46)
+  assert.equal(fiberGoal(1800), 30)
+})
 
 test('fiberAverage divides by logged days only', () => {
   assert.equal(fiberAverage([{ logged_on: '2026-11-28', fiber: 10 }, { logged_on: '2026-11-28', fiber: 5 }, { logged_on: '2026-11-30', fiber: 20 }]), 17.5)

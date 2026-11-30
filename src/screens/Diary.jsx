@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Camera, ChevronLeft, ChevronRight } from 'lucide-react'
 import { BottomSheet, Button, CalorieRing, FoodRow, IconButton, MacroBar, MealCard, TextField } from '../ui.jsx'
-import { addDays, FIBER_GOAL, fiberAverage, formatDay, localDay, macroGoals, MEALS, mealForHour, parseNumber, scaleEntry, totals } from '../lib.js'
+import { addDays, fiberAverage, fiberGoal, formatDay, localDay, macroGoals, MEALS, mealForHour, parseNumber, scaleEntry, totals } from '../lib.js'
 import { LOCALE, t, tn } from '../i18n.js'
 import { deleteDiaryEntry, getGoal, listDiary, listFiber, restoreDiaryEntry, updateDiaryEntry } from '../data.js'
 import { go } from '../App.jsx'
@@ -45,6 +45,7 @@ export default function Diary({ q, notify }) {
 
   const sum = totals(entries ?? [])
   const mg = goal ? macroGoals(goal) : { carbs: 0, protein: 0, fat: 0 }
+  const fiberG = fiberGoal(goal?.kcal_per_day)
 
   return (
     <div className="page diary">
@@ -61,12 +62,12 @@ export default function Diary({ q, notify }) {
           <MacroBar kind="carbs" label={t('Glucides')} value={sum.carbs} goal={mg.carbs} />
           <MacroBar kind="protein" label={t('Protéines')} value={sum.protein} goal={mg.protein} />
           <MacroBar kind="fat" label={t('Lipides')} value={sum.fat} goal={mg.fat} />
-          <MacroBar kind="fiber" label={t('Fibres')} value={sum.fiber} goal={FIBER_GOAL} />
+          <MacroBar kind="fiber" label={t('Fibres')} value={sum.fiber} goal={fiberG} />
         </div>
         <p className="muted diary-fiber">
           {sum.fiberMissing > 0 && <>{tn(sum.fiberMissing, '{n} aliment sans fibres connues, non compté.', '{n} aliments sans fibres connues, non comptés.')} </>}
           {week?.length > 0 && <>{t('Moyenne des 7 jours précédents : {g} g/jour.', { g: fiberAverage(week).toLocaleString(LOCALE) })} </>}
-          <a href="#/learn/fibres">{t('Pourquoi 30 g de fibres ?')}</a>
+          <a href="#/learn/fibres">{t('Pourquoi {g} g de fibres ?', { g: fiberG })}</a>
         </p>
       </section>
 
