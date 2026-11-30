@@ -37,19 +37,34 @@ export function mealForHour(h) {
 
 const r1 = n => Math.round(n * 10) / 10
 
-// per100 = { kcal, carbs, protein, fat } per 100 g
+// per100 = { kcal, carbs, protein, fat, fiber? } per 100 g; fiber stays null when unknown.
 export function nutrientsFor(per100, grams) {
   const g = Number(grams)
-  if (!(g > 0)) return { kcal: 0, carbs: 0, protein: 0, fat: 0 }
-  const f = g / 100
-  return { kcal: Math.round(per100.kcal * f), carbs: r1(per100.carbs * f), protein: r1(per100.protein * f), fat: r1(per100.fat * f) }
+  const f = g > 0 ? g / 100 : 0
+  return {
+    kcal: Math.round(per100.kcal * f), carbs: r1(per100.carbs * f), protein: r1(per100.protein * f), fat: r1(per100.fat * f),
+    fiber: per100.fiber == null ? null : r1(per100.fiber * f),
+  }
 }
 
+// fiber sums only the entries that know it; fiberMissing counts the others so the screen can say so.
 export function totals(entries) {
-  const t = { kcal: 0, carbs: 0, protein: 0, fat: 0 }
-  for (const e of entries) for (const k in t) t[k] += Number(e[k]) || 0
+  const t = { kcal: 0, carbs: 0, protein: 0, fat: 0, fiber: 0 }
+  let fiberMissing = 0
+  for (const e of entries) {
+    for (const k in t) t[k] += Number(e[k]) || 0
+    if (e.fiber == null) fiberMissing++
+  }
   for (const k in t) t[k] = k === 'kcal' ? Math.round(t[k]) : r1(t[k])
-  return t
+  return { ...t, fiberMissing }
+}
+
+export const FIBER_GOAL = 30 // g/day; EFSA adequate intake is 25 g, 30 g is the usual target (see #/learn/fibres)
+
+// Mean fibre per day over the days that have at least one entry (an unlogged day is not a 0 g day).
+export function fiberAverage(entries) {
+  const days = new Set(entries.map(e => e.logged_on))
+  return days.size ? r1(totals(entries).fiber / days.size) : null
 }
 
 // 4 kcal/g carbs & protein, 9 kcal/g fat
@@ -73,6 +88,7 @@ export function recipeFor(recipe, n) {
   return {
     kcal: Math.round(recipe.kcal_total * f), carbs: r1(recipe.carbs_total * f),
     protein: r1(recipe.protein_total * f), fat: r1(recipe.fat_total * f),
+    fiber: recipe.fiber_total == null ? null : r1(recipe.fiber_total * f),
   }
 }
 

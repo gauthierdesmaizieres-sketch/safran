@@ -44,7 +44,7 @@ export default function ScanReview({ scanId, q, notify }) {
   const openPicker = (key, label = '') => { setQ2(label); setPicker({ key }) }
   // A food picked by the user replaces the AI's guess (name + values per 100 g); grams stay as typed.
   function pick(f) {
-    const fromBase = { label: f.name, food_id: f.id, confidence: 1, per100: { kcal: f.kcal_100g, carbs: f.carbs_100g, protein: f.protein_100g, fat: f.fat_100g } }
+    const fromBase = { label: f.name, food_id: f.id, confidence: 1, per100: { kcal: f.kcal_100g, carbs: f.carbs_100g, protein: f.protein_100g, fat: f.fat_100g, fiber: f.fiber_100g } }
     setItems(xs => (picker.key
       ? xs.map(x => (x.key === picker.key ? { ...x, ...fromBase } : x))
       : [...xs, { key: crypto.randomUUID(), gramsText: '100', ...fromBase }]))
@@ -58,7 +58,7 @@ export default function ScanReview({ scanId, q, notify }) {
       // r.key is a uuid fixed per detected item, so a retry after a network error never logs twice
       await addDiaryEntries(rows.map(r => ({
         logged_on: day, meal, label: r.label, grams: r.grams, food_id: r.food_id,
-        kcal: r.kcal, carbs: r.carbs, protein: r.protein, fat: r.fat,
+        kcal: r.kcal, carbs: r.carbs, protein: r.protein, fat: r.fat, fiber: r.fiber,
         method: 'photo', photo_scan_id: scanId, client_id: r.key,
       })))
       await setScanStatus(scanId, 'confirmed')

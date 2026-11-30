@@ -330,6 +330,14 @@ const ROWS = [
   ['Ton journal repas', 'Dein Ernährungstagebuch', 'Your food diary'],
   ["Impossible de préparer l'app. Vérifie ta connexion internet.", 'Die App konnte nicht vorbereitet werden. Prüfe deine Internetverbindung.', "Couldn't set up the app. Check your internet connection."],
   ['Préparation de ton journal…', 'Dein Tagebuch wird vorbereitet…', 'Setting up your diary…'],
+  // fibre tracking
+  ['{n} aliment sans fibres connues, non compté.', '{n} Lebensmittel ohne bekannte Ballaststoffe, nicht mitgezählt.', '{n} food with unknown fibre, not counted.'],
+  ['{n} aliments sans fibres connues, non comptés.', '{n} Lebensmittel ohne bekannte Ballaststoffe, nicht mitgezählt.', '{n} foods with unknown fibre, not counted.'],
+  ['Moyenne des 7 jours précédents : {g} g/jour.', 'Schnitt der letzten 7 Tage: {g} g/Tag.', 'Average over the previous 7 days: {g} g/day.'],
+  ['Pourquoi 30 g de fibres ?', 'Warum 30 g Ballaststoffe?', 'Why 30 g of fibre?'],
+  ['Fibres : {g} g / portion', 'Ballaststoffe: {g} g / Portion', 'Fibre: {g} g / serving'],
+  ['{n} ingrédient sans fibres connues', '{n} Zutat ohne bekannte Ballaststoffe', '{n} ingredient with unknown fibre'],
+  ['{n} ingrédients sans fibres connues', '{n} Zutaten ohne bekannte Ballaststoffe', '{n} ingredients with unknown fibre'],
 ]
 
 export const DICT = { de: {}, en: {} }

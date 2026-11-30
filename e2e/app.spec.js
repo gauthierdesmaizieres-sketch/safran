@@ -71,6 +71,27 @@ test.describe('D journal', () => {
     expect((await diaryRows(user.id))[0]).toMatchObject({ grams: 300, kcal: 156, carbs: 42, meal: 'breakfast' })
   })
 
+  test('D-H3 daily fibre vs 30 g, unknown fibre flagged, 7-day average', async ({ page }) => {
+    const user = await newUser('diary')
+    const { data: [food] } = await admin().from('foods').select('id, fiber_100g').gt('fiber_100g', 2).order('fiber_100g').limit(1)
+    const row = (ago, grams, food_id) => ({ user_id: user.id, logged_on: localDay(new Date(Date.now() - ago * 864e5)), meal: 'lunch', label: 'Plat', grams, food_id, kcal: 100, method: 'search' })
+    const { error } = await admin().from('diary_entries').insert([
+      row(0, 200, food.id), row(0, 100, null), // second one: no food, fibre unknown
+      row(2, 100, food.id), row(3, 300, food.id),
+    ])
+    if (error) throw error
+    const g = n => Math.round(food.fiber_100g * n) / 100
+    await loginAs(page, user)
+    await page.goto('/')
+    await expect(page.getByRole('progressbar', { name: /^Fibres/ })).toHaveAttribute('aria-label', `Fibres ${Math.round(g(200))} sur 30 g`)
+    await expect(page.getByText('1 aliment sans fibres connues, non compté.')).toBeVisible()
+    const avg = (Math.round((g(100) + g(300)) / 2 * 10) / 10).toLocaleString('fr-FR')
+    await expect(page.getByText(`Moyenne des 7 jours précédents : ${avg} g/jour.`)).toBeVisible()
+    await a11y(page)
+    await page.getByRole('link', { name: 'Pourquoi 30 g de fibres ?' }).click()
+    await expect(page).toHaveURL(/#\/learn\/fibres$/)
+  })
+
   test('D-E1 day navigation', async ({ page }) => {
     await loginAs(page, await newUser('diary'))
     await page.goto('/')

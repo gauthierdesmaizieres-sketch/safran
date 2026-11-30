@@ -82,7 +82,8 @@ export default function RecipeDetail({ recipeId, q, notify }) {
 
       <section className="card stack" aria-label={t('Par portion')}>
         <p><span className="kcal-big">{one.kcal}</span> {t('kcal par portion')}</p>
-        <p className="muted">{t('Glucides {c} g · Protéines {p} g · Lipides {f} g', { c: one.carbs, p: one.protein, f: one.fat })}</p>
+        <p className="muted">{t('Glucides {c} g · Protéines {p} g · Lipides {f} g', { c: one.carbs, p: one.protein, f: one.fat })}
+          {one.fiber != null && ` · ${t('Fibres')} ${one.fiber} g`}</p>
       </section>
 
       <div className="stack">

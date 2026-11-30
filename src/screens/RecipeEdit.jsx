@@ -3,14 +3,14 @@ import { useEffect, useRef, useState } from 'react'
 import { ImagePlus, Pencil, Trash2 } from 'lucide-react'
 import { BottomSheet, Button, Chip, FoodRow, IconButton, SearchField, Stepper, TextField } from '../ui.jsx'
 import { maybeImage, nutrientsFor, parseGrams, parseNumber, totals } from '../lib.js'
-import { t } from '../i18n.js'
+import { t, tn } from '../i18n.js'
 import { deleteRecipe, getRecipe, removePhoto, saveRecipe, searchFoods, shrink, uploadRecipePhoto } from '../data.js'
 import { go } from '../App.jsx'
 import TopBar from './TopBar.jsx'
 import { RecipePhoto, TAGS } from './recipeParts.jsx'
 import { DRAFT_KEY } from './ImportRecipe.jsx'
 
-const per100 = f => ({ kcal: f.kcal_100g, carbs: f.carbs_100g, protein: f.protein_100g, fat: f.fat_100g })
+const per100 = f => ({ kcal: f.kcal_100g, carbs: f.carbs_100g, protein: f.protein_100g, fat: f.fat_100g, fiber: f.fiber_100g })
 
 // Draft left by S16 (ImportRecipe), read once: matched ingredients become rows, the rest wait to be picked.
 function takeDraft() {
@@ -204,6 +204,8 @@ export default function RecipeEdit({ recipeId, q: route, notify }) {
       <div className="review-total card" aria-live="polite">
         <strong>{t('{kcal} kcal / portion', { kcal: servings > 0 ? Math.round(sum.kcal / servings) : 0 })}</strong>
         <span className="muted">{t('{kcal} kcal au total', { kcal: sum.kcal })}</span>
+        <span className="muted">{t('Fibres : {g} g / portion', { g: servings > 0 ? Math.round(sum.fiber / servings * 10) / 10 : 0 })}
+          {sum.fiberMissing > 0 && ` · ${tn(sum.fiberMissing, '{n} ingrédient sans fibres connues', '{n} ingrédients sans fibres connues')}`}</span>
       </div>
 
       <div className="field">

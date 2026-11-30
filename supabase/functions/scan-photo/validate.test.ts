@@ -3,7 +3,14 @@ import { checkItems } from './validate.ts'
 
 Deno.test('keeps a sane item and converts to per 100 g', () => {
   const [i] = checkItems([{ label: ' Riz ', grams: 180, kcal: 234, carbs: 51.5, protein: 4.9, fat: 0.5, confidence: 0.9 }])
-  assertEquals(i, { label: 'Riz', grams: 180, per100: { kcal: 130, carbs: 28.6, protein: 2.7, fat: 0.3 }, confidence: 0.9 })
+  assertEquals(i, { label: 'Riz', grams: 180, per100: { kcal: 130, carbs: 28.6, protein: 2.7, fat: 0.3, fiber: null }, confidence: 0.9 })
+})
+
+Deno.test('fibre is kept per 100 g, absurd fibre becomes unknown', () => {
+  const item = { label: 'Lentilles', grams: 200, kcal: 232, carbs: 40, protein: 18, fat: 0.8, confidence: 0.8 }
+  assertEquals(checkItems([{ ...item, fiber: 15.8 }])[0].per100.fiber, 7.9)
+  assertEquals(checkItems([{ ...item, fiber: 60 }])[0].per100.fiber, null)
+  assertEquals(checkItems([{ ...item, fiber: -1 }])[0].per100.fiber, null)
 })
 
 Deno.test('kcal that contradicts the macros is recomputed', () => {

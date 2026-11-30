@@ -10,15 +10,29 @@ test('localDay uses local calendar, addDays crosses months and years', () => {
 
 test('nutrientsFor scales per 100 g and guards bad grams', () => {
   const rice = { kcal: 130, carbs: 28.6, protein: 2.7, fat: 0.3 }
-  assert.deepEqual(nutrientsFor(rice, 180), { kcal: 234, carbs: 51.5, protein: 4.9, fat: 0.5 })
-  assert.deepEqual(nutrientsFor(rice, 0), { kcal: 0, carbs: 0, protein: 0, fat: 0 })
-  assert.deepEqual(nutrientsFor(rice, 'abc'), { kcal: 0, carbs: 0, protein: 0, fat: 0 })
+  assert.deepEqual(nutrientsFor(rice, 180), { kcal: 234, carbs: 51.5, protein: 4.9, fat: 0.5, fiber: null })
+  assert.deepEqual(nutrientsFor(rice, 0), { kcal: 0, carbs: 0, protein: 0, fat: 0, fiber: null })
+  assert.deepEqual(nutrientsFor(rice, 'abc'), { kcal: 0, carbs: 0, protein: 0, fat: 0, fiber: null })
+  assert.equal(nutrientsFor({ ...rice, fiber: 1.3 }, 180).fiber, 2.3)
 })
 
 test('totals sums and rounds', () => {
   assert.deepEqual(totals([{ kcal: 234, carbs: 51.5, protein: 4.9, fat: 0.5 }, { kcal: 0.4, carbs: 0.05, protein: 0, fat: 0 }]),
-    { kcal: 234, carbs: 51.6, protein: 4.9, fat: 0.5 })
-  assert.deepEqual(totals([]), { kcal: 0, carbs: 0, protein: 0, fat: 0 })
+    { kcal: 234, carbs: 51.6, protein: 4.9, fat: 0.5, fiber: 0, fiberMissing: 2 })
+  assert.deepEqual(totals([]), { kcal: 0, carbs: 0, protein: 0, fat: 0, fiber: 0, fiberMissing: 0 })
+})
+
+test('totals counts known fibre and the entries without it', () => {
+  const t = totals([{ kcal: 100, fiber: 4.25 }, { kcal: 50, fiber: 0 }, { kcal: 80, fiber: null }, { kcal: 20, fiber: 2.1 }])
+  assert.equal(t.fiber, 6.4)
+  assert.equal(t.fiberMissing, 1)
+})
+
+import { fiberAverage } from './lib.js'
+
+test('fiberAverage divides by logged days only', () => {
+  assert.equal(fiberAverage([{ logged_on: '2026-11-28', fiber: 10 }, { logged_on: '2026-11-28', fiber: 5 }, { logged_on: '2026-11-30', fiber: 20 }]), 17.5)
+  assert.equal(fiberAverage([]), null)
 })
 
 test('macroGoals converts % of kcal to grams', () => {
@@ -39,8 +53,8 @@ import { parseNumber, recipeFor } from './lib.js'
 
 test('recipeFor scales the pot to n servings', () => {
   const pot = { servings: 4, kcal_total: 2000, carbs_total: 200, protein_total: 100, fat_total: 80 }
-  assert.deepEqual(recipeFor(pot, 1), { kcal: 500, carbs: 50, protein: 25, fat: 20 })
-  assert.deepEqual(recipeFor(pot, 1.5), { kcal: 750, carbs: 75, protein: 37.5, fat: 30 })
+  assert.deepEqual(recipeFor(pot, 1), { kcal: 500, carbs: 50, protein: 25, fat: 20, fiber: null })
+  assert.deepEqual(recipeFor({ ...pot, fiber_total: 30 }, 1.5), { kcal: 750, carbs: 75, protein: 37.5, fat: 30, fiber: 11.3 })
   assert.deepEqual(recipeFor({ ...pot, servings: 0 }, 1).kcal, 0)
 })
 

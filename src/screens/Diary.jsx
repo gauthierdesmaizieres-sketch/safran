@@ -2,9 +2,9 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Camera, ChevronLeft, ChevronRight } from 'lucide-react'
 import { BottomSheet, Button, CalorieRing, FoodRow, IconButton, MacroBar, MealCard, TextField } from '../ui.jsx'
-import { addDays, formatDay, localDay, macroGoals, MEALS, mealForHour, parseNumber, scaleEntry, totals } from '../lib.js'
-import { t, tn } from '../i18n.js'
-import { deleteDiaryEntry, getGoal, listDiary, restoreDiaryEntry, updateDiaryEntry } from '../data.js'
+import { addDays, FIBER_GOAL, fiberAverage, formatDay, localDay, macroGoals, MEALS, mealForHour, parseNumber, scaleEntry, totals } from '../lib.js'
+import { LOCALE, t, tn } from '../i18n.js'
+import { deleteDiaryEntry, getGoal, listDiary, listFiber, restoreDiaryEntry, updateDiaryEntry } from '../data.js'
 import { go } from '../App.jsx'
 
 export default function Diary({ q, notify }) {
@@ -12,13 +12,14 @@ export default function Diary({ q, notify }) {
   const day = q.get('day') || today
   const [entries, setEntries] = useState(null) // null = loading
   const [goal, setGoal] = useState(null)
+  const [week, setWeek] = useState(null) // fibre of the 7 days before `day`
   const [error, setError] = useState(false)
   const [open, setOpen] = useState(null) // entry shown in the sheet
 
   const reload = useCallback(() => {
     setError(false)
-    Promise.all([listDiary(day), getGoal()])
-      .then(([e, g]) => { setEntries(e); setGoal(g) })
+    Promise.all([listDiary(day), getGoal(), listFiber(addDays(day, -7), addDays(day, -1))])
+      .then(([e, g, w]) => { setEntries(e); setGoal(g); setWeek(w) })
       .catch(() => setError(true))
   }, [day])
   useEffect(() => { setEntries(null); reload() }, [reload])
@@ -60,7 +61,13 @@ export default function Diary({ q, notify }) {
           <MacroBar kind="carbs" label={t('Glucides')} value={sum.carbs} goal={mg.carbs} />
           <MacroBar kind="protein" label={t('Protéines')} value={sum.protein} goal={mg.protein} />
           <MacroBar kind="fat" label={t('Lipides')} value={sum.fat} goal={mg.fat} />
+          <MacroBar kind="fiber" label={t('Fibres')} value={sum.fiber} goal={FIBER_GOAL} />
         </div>
+        <p className="muted diary-fiber">
+          {sum.fiberMissing > 0 && <>{tn(sum.fiberMissing, '{n} aliment sans fibres connues, non compté.', '{n} aliments sans fibres connues, non comptés.')} </>}
+          {week?.length > 0 && <>{t('Moyenne des 7 jours précédents : {g} g/jour.', { g: fiberAverage(week).toLocaleString(LOCALE) })} </>}
+          <a href="#/learn/fibres">{t('Pourquoi 30 g de fibres ?')}</a>
+        </p>
       </section>
 
       <Button size="lg" block onClick={() => go(`/scan/${quickMeal}?day=${day}`)}>

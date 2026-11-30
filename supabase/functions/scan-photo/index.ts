@@ -16,7 +16,7 @@ const MEDIA = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: '
 
 const PROMPT = `Tu analyses la photo d'un repas pour un journal alimentaire.
 Liste chaque aliment visible séparément (ex. riz, poulet, sauce, légumes), avec un nom court en français.
-Pour chacun, estime la quantité en grammes telle que servie, puis les kcal, glucides, protéines et lipides de cette quantité.
+Pour chacun, estime la quantité en grammes telle que servie, puis les kcal, glucides, protéines, lipides et fibres de cette quantité.
 Tiens compte de l'huile ou de la sauce visibles. confidence va de 0 à 1 et reflète ta certitude sur l'aliment et la quantité.
 Si la photo ne montre pas de nourriture, renvoie une liste vide.`
 
@@ -34,9 +34,10 @@ const SCHEMA = {
           carbs: { type: 'number' },
           protein: { type: 'number' },
           fat: { type: 'number' },
+          fiber: { type: 'number' },
           confidence: { type: 'number' },
         },
-        required: ['label', 'grams', 'kcal', 'carbs', 'protein', 'fat', 'confidence'],
+        required: ['label', 'grams', 'kcal', 'carbs', 'protein', 'fat', 'fiber', 'confidence'],
         additionalProperties: false,
       },
     },

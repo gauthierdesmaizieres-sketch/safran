@@ -60,6 +60,8 @@ button:disabled { cursor: default; opacity: .5; }
 .macro-carbs { --bar: var(--c-carbs); }
 .macro-protein { --bar: var(--c-protein); }
 .macro-fat { --bar: var(--c-fat); }
+.macro-fiber { --bar: var(--c-success); }
+.macro-fiber .macro-head .macro-over { color: var(--c-success); } /* more fibre than the goal is fine */
 .macro progress::-webkit-progress-value { background: var(--bar); border-radius: var(--r-pill); }
 .macro progress::-moz-progress-bar { background: var(--bar); border-radius: var(--r-pill); }
 
@@ -176,6 +178,9 @@ button:disabled { cursor: default; opacity: .5; }
 .diary-summary { display: grid; justify-items: center; gap: var(--sp-3); }
 .diary-macros { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-3); }
 .diary-macros .macro-head { flex-direction: column; }
+.diary-macros .macro-fiber { grid-column: 1 / -1; }
+.diary-macros .macro-fiber .macro-head { flex-direction: row; }
+.diary-fiber { text-align: center; font-size: var(--fs-sm); margin: 0; }
 
 /* S06 / S08 */
 .add-actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2); }

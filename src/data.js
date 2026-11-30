@@ -40,6 +40,11 @@ export async function listDiary(day) {
   return must(await supabase.from('diary_entries').select('*').eq('logged_on', day).order('created_at'))
 }
 
+// Fibre of the entries logged between two days (inclusive), for the weekly average.
+export async function listFiber(from, to) {
+  return must(await supabase.from('diary_entries').select('logged_on, fiber').gte('logged_on', from).lte('logged_on', to))
+}
+
 // Idempotent on client_id (unique index), so a retried request never logs twice.
 export async function addDiaryEntries(rows) {
   const user_id = await userId()
@@ -181,7 +186,7 @@ export async function setFavorite(target, on) {
 
 // ---- recipes / my dishes (S12–S15)
 
-const RECIPE_LIST = 'id, title, photo_path, servings, prep_minutes, tags, kcal_total, carbs_total, protein_total, fat_total'
+const RECIPE_LIST = 'id, title, photo_path, servings, prep_minutes, tags, kcal_total, carbs_total, protein_total, fat_total, fiber_total'
 
 export async function listRecipes() {
   // shortcut: only the user's own dishes; a shared catalogue (owner_id null) needs content written first.
@@ -190,7 +195,7 @@ export async function listRecipes() {
 
 export async function getRecipe(id) {
   const rows = must(await supabase.from('recipes')
-    .select(`${RECIPE_LIST}, owner_id, steps, source_url, recipe_ingredients(id, grams, position, foods(id, name, kcal_100g, carbs_100g, protein_100g, fat_100g))`)
+    .select(`${RECIPE_LIST}, owner_id, steps, source_url, recipe_ingredients(id, grams, position, foods(id, name, kcal_100g, carbs_100g, protein_100g, fat_100g, fiber_100g))`)
     .eq('id', id).limit(1))
   const r = rows[0]
   if (r) r.recipe_ingredients.sort((a, b) => a.position - b.position)
